@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-203153-2BAA-GuptaMiuraResidualPurePowerCoefficient",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $d\\ge 5$ and all integers $1\\le a\\le b$ with $a+b=d$, let $R_{a,b}(m,n)$ be the unique bivariate polynomial over $\\mathbb{Q}$ that agrees with the residual count defined below for all integers $m,n\\ge 2d-1$. Gupta's conjecture is that\n$$\n[m^{d-3}n^0]R_{a,b}(m,n)=\n\\begin{cases}\n\\dfrac{8(1+\\delta_{ab})}{(d-3)!}, & |a-b|\\le 1,\\\\\n0, & |a-b|>1,\n\\end{cases}\n$$\nwhere $\\delta_{ab}=1$ if $a=b$ and $\\delta_{ab}=0$ otherwise. Interchanging the grid axes gives the same coefficient for $n^{d-3}$.",
+          "title": "Gupta's Conjecture on the Sub-Top Pure Coefficient of the Miura-ori Remainder",
+          "value": "The conjecture specifies an exact pure-power coefficient of the residual polynomial for every split. The paper uses it to derive the corresponding coefficient for the full vertex count by summing over splits."
+        },
+        "zh": {
+          "statement": "对每个整数 $d\\ge 5$ 和每组满足 $1\\le a\\le b$、$a+b=d$ 的整数 $a,b$，令 $R_{a,b}(m,n)$ 为唯一的有理系数二元多项式，其在所有整数 $m,n\\ge 2d-1$ 上的取值都等于下述余项计数。Gupta 猜想\n$$\n[m^{d-3}n^0]R_{a,b}(m,n)=\n\\begin{cases}\n\\dfrac{8(1+\\delta_{ab})}{(d-3)!}, & |a-b|\\le 1,\\\\\n0, & |a-b|>1,\n\\end{cases}\n$$\n其中 $a=b$ 时 $\\delta_{ab}=1$，其余情形 $\\delta_{ab}=0$。交换网格的两条坐标轴可得 $n^{d-3}$ 的系数也取同一值。",
+          "title": "Gupta 的三浦折纸余项次高纯幂系数猜想",
+          "value": "这一猜想确定每种拆分对应的余项多项式的一个纯幂系数。原文据此对各拆分求和，导出翻转图顶点总计数多项式的对应系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chakshu Gupta"
+        ],
+        "locator": "Section Eleven, subsection Two, Conjecture Eleven dot Two, page twenty-six.",
+        "path": "README.md",
+        "prior_credit": "Chakshu Gupta posed the per-split coefficient law, proved the single-side decomposition and per-split polynomiality, and reported finite transfer-matrix checks.",
+        "revision": "3c142b0c3ad09daad9ca33907bb5ba7b420426a0",
+        "sha256": "30ca784e1949da3cfefbdc474bc8e2e3fe6f2059f3222e5dd841941e8045fe44"
+      },
+      "state": "preparing",
+      "target_digest": "934d2adb383cc0c596045738457892ebdffeabaab7d2c55b0f6cc313b6549f05"
+    }
+  }
 }

@@ -24,6 +24,30 @@
           "value": "这一猜想确定每种拆分对应的余项多项式的一个纯幂系数。原文据此对各拆分求和，导出翻转图顶点总计数多项式的对应系数。"
         }
       },
+      "review": {
+        "boundary_cases": "Total five and grid dimensions at their lower bound are included. Border and corner extrema use all actual neighbors, and equal and one-apart splits fall within the first coefficient branch.",
+        "correspondence": {
+          "conclusion": "The exact pure-power coefficient has the stated factorial denominator and depends on whether the two counts are equal, differ by one, or have a larger difference.",
+          "correspondence": "Finite coordinates implement the full grid. The cardinality of selected height functions gives the remainder, and a single rational polynomial agrees on the entire region. The coefficient index leaves the second exponent zero.",
+          "definitions": "Section Three defines normalized integer heights and strict local extrema. Definition Three dot Three gives the split counts. Theorem Four dot Six and Lemma Seven dot Three identify the residual height functions.",
+          "hypotheses": "The total is an integer at least five. The two counts are positive, add to the total and are ordered with the minimum count first. Both dimensions are at least twice the total minus one for evaluation.",
+          "reviewer": "site-review-9mAOCizCe7XI2L4y9Us9RPdWVFCxqYrhi6edzJCl3Uw",
+          "scope": "The target is the original per-split conjecture for all positive ordered splits, using the paper’s per-split polynomiality region.",
+          "source_statement": "Chakshu Gupta, Conjecture Eleven dot Two in Section Eleven, subsection Two on page twenty-six of the third arXiv version."
+        },
+        "dependencies": "The source definitions are in Section Three. The envelope bijection, single-side decomposition and per-split polynomiality justify the correspondence. The Lean target imports Mathlib.",
+        "domains": "Grid dimensions and extremum counts are natural numbers with explicit lower bounds. Heights are integers and polynomial coefficients are rational.",
+        "evidence": {
+          "audit_sha256": "bee510bc5c010f09c7bee091ee6c5b29d7bd9efc13550751af1d049986c2a0e9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "125beac5a1d829d4926481d953266b2d35102cbe0b44d336f8e51f3c462fb5f3"
+        },
+        "nonvacuity": "Positive splits occur in both coefficient branches. The large region contains an infinite product grid and height normalization makes the set being counted finite.",
+        "preparer": "site-publication-3c142b0c3ad09daad9ca33907bb5ba7b420426a0",
+        "reviewer": "site-review-9mAOCizCe7XI2L4y9Us9RPdWVFCxqYrhi6edzJCl3Uw",
+        "source_sha256": "30ca784e1949da3cfefbdc474bc8e2e3fe6f2059f3222e5dd841941e8045fe44",
+        "target_digest": "934d2adb383cc0c596045738457892ebdffeabaab7d2c55b0f6cc313b6549f05"
+      },
       "source": {
         "authors": [
           "Chakshu Gupta"
@@ -34,7 +58,7 @@
         "revision": "3c142b0c3ad09daad9ca33907bb5ba7b420426a0",
         "sha256": "30ca784e1949da3cfefbdc474bc8e2e3fe6f2059f3222e5dd841941e8045fe44"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "934d2adb383cc0c596045738457892ebdffeabaab7d2c55b0f6cc313b6549f05"
     }
   }

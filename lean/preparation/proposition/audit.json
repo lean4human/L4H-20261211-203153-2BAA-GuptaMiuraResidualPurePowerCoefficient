@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Corners have two adjacent cells and other boundary cells have three on these grids. Lean quantifies over existing cells only.",
+      "clause": "grid-adjacency",
+      "conclusion": "A sum of absolute coordinate differences equal to one says exactly that one coordinate differs by one and the other agrees.",
+      "definitions": "Adding one to each finite coordinate gives the paper’s cell indices. The two natural absolute coordinate differences sum to Manhattan distance.",
+      "dependencies": "Section Three on page three gives the grid definition. The Lean expression uses finite coordinates and integer arithmetic.",
+      "hypotheses": "Both dimensions meet the large-grid threshold. Each finite coordinate type represents the full interval of indices.",
+      "nonvacuity": "Both dimensions at the threshold are at least nine, so the corner and its immediate neighbors are present.",
+      "quantifiers": "For each permitted rectangle the adjacency test ranges over every pair of cells.",
+      "scope_and_credit": "Gupta’s rectangle and adjacency determine the domain of the residual count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The corner normalization applies even if the corner is a local extremum. Edges along the boundary follow the same unit rule.",
+      "clause": "normalized-height",
+      "conclusion": "Both predicates together specify exactly the normalized height functions of Section Three.",
+      "definitions": "The unique cell with both finite coordinates zero is the paper’s cell with both coordinates one. Natural absolute value gives the magnitude of the integer height difference.",
+      "dependencies": "Section Three on page three supplies the integer codomain, the normalization and the edge condition.",
+      "hypotheses": "The unit edge rule and upper-left corner normalization apply together to the same function.",
+      "nonvacuity": "The sum of the two zero-based cell coordinates is an example of a normalized unit-step height on every permitted rectangle.",
+      "quantifiers": "Each candidate assigns an integer to every grid cell and satisfies a unit difference at every adjacent pair.",
+      "scope_and_credit": "The function count uses Chakshu Gupta’s normalized height model directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Only actual neighbors are used on edges and corners. Each cell has at least one neighbor in the admitted region.",
+      "clause": "strict-extrema",
+      "conclusion": "The plus sign in the minimum predicate and the minus sign in the maximum predicate preserve the two types in the paper’s order.",
+      "definitions": "A strict local minimum has all neighbors higher by one, and a strict local maximum has all neighbors lower by one.",
+      "dependencies": "Section Three gives the local definitions, and Definition Three dot Three applies them to split counts.",
+      "hypotheses": "With unit edge differences, the usual strict comparisons at every neighbor give precisely those signed differences.",
+      "nonvacuity": "No cell on the admitted grids can satisfy both predicates. A normalized height on a finite nonempty grid attains both a minimum and a maximum.",
+      "quantifiers": "Each predicate ranges over every actual neighbor of the cell in question.",
+      "scope_and_credit": "The Lean predicates count the same signed local extrema as Gupta’s definition, including those occurring on the boundary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A corner is on both incident sides. A single interior minimum passes the test. Minima may include boundary cells if they share no common side.",
+      "clause": "residual-cardinality",
+      "conclusion": "The outer cardinality counts each eligible function once. The envelope bijection sends the local minima to the apexes in Gupta’s remainder.",
+      "definitions": "Cardinality of the two cell subtypes gives the exact numbers of extrema. Negating the four-way disjunction gives the complement of the single-side families.",
+      "dependencies": "Definition Three dot Three gives the split counts, Theorem Four dot Six gives the envelope bijection, and Lemma Seven dot Three identifies the remainder.",
+      "hypotheses": "The height predicates, extremum counts and common-side test apply to the same function. Evaluation takes place on large nonempty grids.",
+      "nonvacuity": "A unit-step path from the normalized corner bounds the absolute height at each cell by its grid distance, so the subtype being counted is finite even for a split whose count is zero.",
+      "quantifiers": "The outer subtype ranges over whole height functions. For each of four sides a universal statement tests whether it contains every minimum.",
+      "scope_and_credit": "Chakshu Gupta proved the single-side decomposition. The target counts the remainder for the specified split.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound on the total and equality of the two counts are both included. Positivity excludes zero parts.",
+      "clause": "positive-split",
+      "conclusion": "These bounded natural numbers range over exactly the positive integer splits of the original conjecture.",
+      "definitions": "The first count refers to strict local minima and the second to strict local maxima.",
+      "dependencies": "Definition Three dot Three supplies positivity. The opening of Conjecture Eleven dot Two supplies the total threshold, sum and ordering.",
+      "hypotheses": "The total is at least five. Both counts are positive, their sum is the total, and the first is at most the second.",
+      "nonvacuity": "At total five the splits one and four and two and three meet the hypotheses and exercise the two coefficient branches.",
+      "quantifiers": "The statement ranges over every natural total and every ordered pair of natural extremum counts before choosing a polynomial.",
+      "scope_and_credit": "These quantifiers come from Chakshu Gupta’s original per-split question on page twenty-six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first permitted size on either axis is included. The paper gives a separate threshold for the aggregate vertex count.",
+      "clause": "one-polynomial",
+      "conclusion": "The evaluation equality identifies the residual counting polynomial. Applying the univariate root bound in each variable shows uniqueness on the infinite product grid.",
+      "definitions": "The finite variable indices distinguish the first variable evaluated at the row count and the second evaluated at the column count.",
+      "dependencies": "Gupta establishes per-split polynomiality in Lemma Eight dot Two on pages thirteen and fourteen.",
+      "hypotheses": "Each dimension is at least twice the total extremum count minus one, with equality included on both axes.",
+      "nonvacuity": "The evaluation region is an infinite product of integer tails, and Lemma Eight dot Two gives polynomial existence without any coefficient assumption.",
+      "quantifiers": "One rational bivariate polynomial is chosen per split before quantifying over both dimensions of its evaluation region.",
+      "scope_and_credit": "Polynomiality is proved in the source. The frozen conjunction couples it to the coefficient law posed in Conjecture Eleven dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The numerator is sixteen for an equal split and eight for a difference of one. At total five the exponent and factorial argument are both two.",
+      "clause": "pure-power-coefficient",
+      "conclusion": "For a difference of zero or one the coefficient is eight times one plus the Kronecker symbol divided by the factorial of the total minus three. For a larger difference it is zero. Transposition preserves the count and polynomial uniqueness supplies the second-axis coefficient.",
+      "definitions": "The single-index exponent gives the exponent of the first variable and leaves the second exponent zero. The split equality test gives the Kronecker symbol.",
+      "dependencies": "The coefficient formula comes from page twenty-six. Its second-axis form uses grid transposition and uniqueness on the whole evaluation region.",
+      "hypotheses": "The ordered split makes the natural difference of the second and first counts equal to the paper’s absolute difference. The cutoff of one is inclusive.",
+      "nonvacuity": "At total five the split two and three prescribes coefficient four, and the split one and four prescribes zero. Both are required.",
+      "quantifiers": "Each admitted split prescribes a coefficient of the same polynomial used for all admitted row and column counts.",
+      "scope_and_credit": "This exact equality is Chakshu Gupta’s Conjecture Eleven dot Two. Corollary Eleven dot Three conditionally sums the result over splits.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "125beac5a1d829d4926481d953266b2d35102cbe0b44d336f8e51f3c462fb5f3",
+  "repository": "lean4human/L4H-20261211-203153-2BAA-GuptaMiuraResidualPurePowerCoefficient",
+  "reviewer_operation": "site-review-9mAOCizCe7XI2L4y9Us9RPdWVFCxqYrhi6edzJCl3Uw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen source covers the positive splits of Gupta’s Conjecture Eleven dot Two and both branches of its exact pure-power formula. Section Three fixes normalized heights and signed local extrema. Theorem Four dot Six and Lemma Seven dot Three identify the remainder as the count after excluding the four common-side families. Lemma Eight dot Two supplies the evaluation threshold and one polynomial for each split. Polynomial uniqueness and grid transposition give the same coefficient on the other axis.",
+  "source_digest": "30ca784e1949da3cfefbdc474bc8e2e3fe6f2059f3222e5dd841941e8045fe44",
+  "target_id": "proposition"
+}

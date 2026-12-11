@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The cells of the $m\\times n$ grid are indexed by $(i,j)$ with $1\\le i\\le m$ and $1\\le j\\le n$. Two cells are adjacent when they differ by one in exactly one coordinate and agree in the other.",
+      "id": "grid-adjacency",
+      "lean_fragment": "    let Cell := Fin m × Fin n\n    let adjacent (v w : Cell) : Prop :=\n      ((v.1.val : ℤ) - w.1.val).natAbs + ((v.2.val : ℤ) - w.2.val).natAbs = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A height function $h$ assigns an integer to each cell, satisfies $h(1,1)=0$, and has $|h(u)-h(v)|=1$ at every adjacent pair.",
+      "id": "normalized-height",
+      "lean_fragment": "    Nat.card {h : Cell → ℤ //\n      (∀ v : Cell, v.1.val = 0 → v.2.val = 0 → h v = 0) ∧\n      (∀ v w, adjacent v w → (h v - h w).natAbs = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cell is a strict local minimum when every adjacent cell has height one greater, and a strict local maximum when every adjacent cell has height one less.",
+      "id": "strict-extrema",
+      "lean_fragment": "    let isMinimum (h : Cell → ℤ) (v : Cell) : Prop :=\n      ∀ w, adjacent v w → h w = h v + 1\n    let isMaximum (h : Cell → ℤ) (v : Cell) : Prop :=\n      ∀ w, adjacent v w → h w = h v - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The residual count counts each such height function with exactly $a$ strict local minima and exactly $b$ strict local maxima for which no single side contains all the strict local minima. The sides are the first and last rows and the first and last columns. A corner belongs to both incident sides.",
+      "id": "residual-cardinality",
+      "lean_fragment": "    let minimaShareSide (h : Cell → ℤ) : Prop :=\n      (∀ v, isMinimum h v → v.1.val = 0) ∨\n      (∀ v, isMinimum h v → v.1.val + 1 = m) ∨\n      (∀ v, isMinimum h v → v.2.val = 0) ∨\n      (∀ v, isMinimum h v → v.2.val + 1 = n)\n    Nat.card {h : Cell → ℤ //\n      (∀ v : Cell, v.1.val = 0 → v.2.val = 0 → h v = 0) ∧\n      (∀ v w, adjacent v w → (h v - h w).natAbs = 1) ∧\n      Nat.card {v : Cell // isMinimum h v} = a ∧\n      Nat.card {v : Cell // isMaximum h v} = b ∧\n      ¬ minimaShareSide h}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $d\\ge 5$ and all integers $1\\le a\\le b$ with $a+b=d$",
+      "id": "positive-split",
+      "lean_fragment": "  ∀ d a b : ℕ, 5 ≤ d → 1 ≤ a → 1 ≤ b → a + b = d → a ≤ b →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $d\\ge 5$ and all integers $1\\le a\\le b$ with $a+b=d$, let $R_{a,b}(m,n)$ be the unique bivariate polynomial over $\\mathbb{Q}$ that agrees with the residual count defined below for all integers $m,n\\ge 2d-1$.",
+      "id": "one-polynomial",
+      "lean_fragment": "  ∀ d a b : ℕ, 5 ≤ d → 1 ≤ a → 1 ≤ b → a + b = d → a ≤ b →\n    ∃ p : MvPolynomial (Fin 2) ℚ,\n      (∀ m n : ℕ, 2 * d - 1 ≤ m → 2 * d - 1 ≤ n →\n        MvPolynomial.eval (fun i : Fin 2 => if i = 0 then (m : ℚ) else (n : ℚ)) p =\n          (residualCount a b m n : ℚ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Gupta's conjecture is that\n$$\n[m^{d-3}n^0]R_{a,b}(m,n)=\n\\begin{cases}\n\\dfrac{8(1+\\delta_{ab})}{(d-3)!}, & |a-b|\\le 1,\\\\\n0, & |a-b|>1,\n\\end{cases}\n$$\nwhere $\\delta_{ab}=1$ if $a=b$ and $\\delta_{ab}=0$ otherwise. Interchanging the grid axes gives the same coefficient for $n^{d-3}$.",
+      "id": "pure-power-coefficient",
+      "lean_fragment": "  ∀ d a b : ℕ, 5 ≤ d → 1 ≤ a → 1 ≤ b → a + b = d → a ≤ b →\n    ∃ p : MvPolynomial (Fin 2) ℚ,\n      (∀ m n : ℕ, 2 * d - 1 ≤ m → 2 * d - 1 ≤ n →\n        MvPolynomial.eval (fun i : Fin 2 => if i = 0 then (m : ℚ) else (n : ℚ)) p =\n          (residualCount a b m n : ℚ)) ∧\n      MvPolynomial.coeff (Finsupp.single (0 : Fin 2) (d - 3)) p =\n        if b - a ≤ 1 then\n          8 * (1 + (if a = b then 1 else 0)) / (Nat.factorial (d - 3) : ℚ)\n        else 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3c142b0c3ad09daad9ca33907bb5ba7b420426a0",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement gives a single rational polynomial for each split and fixes its first-axis pure-power coefficient at the exponent three less than the total number of extrema. It covers equal counts, counts differing by one, and counts farther apart.",
+      "credit": "Chakshu Gupta posed the conjecture in Section Eleven, subsection Two of One construction for the Miura-ori flip-graph degree sequence. He proved the single-side decomposition and per-split polynomiality and reported finite transfer-matrix checks.",
+      "motivation": "The Miura-ori flip graph counts vertices by their numbers of strict local extrema. Once the configurations whose minima share a side have been counted, the conjecture asks how much each split contributes to a pure-power term of the remainder.",
+      "statement": "For every integer $d\\ge 5$ and all integers $1\\le a\\le b$ with $a+b=d$, let $R_{a,b}(m,n)$ be the unique bivariate polynomial over $\\mathbb{Q}$ that agrees with the residual count defined below for all integers $m,n\\ge 2d-1$. Gupta's conjecture is that\n$$\n[m^{d-3}n^0]R_{a,b}(m,n)=\n\\begin{cases}\n\\dfrac{8(1+\\delta_{ab})}{(d-3)!}, & |a-b|\\le 1,\\\\\n0, & |a-b|>1,\n\\end{cases}\n$$\nwhere $\\delta_{ab}=1$ if $a=b$ and $\\delta_{ab}=0$ otherwise. Interchanging the grid axes gives the same coefficient for $n^{d-3}$.",
+      "title": "Gupta's Conjecture on the Sub-Top Pure Coefficient of the Miura-ori Remainder"
+    },
+    "zh": {
+      "contribution": "形式化目标为每种拆分固定一个有理系数二元多项式，并指定第一条坐标轴上次数比极值总数少三的纯幂系数，分别覆盖两种极值个数相等、相差一和相差更大的情形。",
+      "credit": "Chakshu Gupta 在《One construction for the Miura-ori flip-graph degree sequence》第十一节第二小节提出该猜想。他证明了单边分解和逐拆分的多项式性，并报告了转移矩阵在有限范围内的核验结果。",
+      "motivation": "三浦折纸的翻转图可按严格局部极小值与极大值的个数统计顶点。扣除所有极小值同处一条边的构型后，这一猜想询问每种拆分对余项纯幂系数的贡献。",
+      "statement": "对每个整数 $d\\ge 5$ 和每组满足 $1\\le a\\le b$、$a+b=d$ 的整数 $a,b$，令 $R_{a,b}(m,n)$ 为唯一的有理系数二元多项式，其在所有整数 $m,n\\ge 2d-1$ 上的取值都等于下述余项计数。Gupta 猜想\n$$\n[m^{d-3}n^0]R_{a,b}(m,n)=\n\\begin{cases}\n\\dfrac{8(1+\\delta_{ab})}{(d-3)!}, & |a-b|\\le 1,\\\\\n0, & |a-b|>1,\n\\end{cases}\n$$\n其中 $a=b$ 时 $\\delta_{ab}=1$，其余情形 $\\delta_{ab}=0$。交换网格的两条坐标轴可得 $n^{d-3}$ 的系数也取同一值。",
+      "title": "Gupta 的三浦折纸余项次高纯幂系数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-203153-2BAA-GuptaMiuraResidualPurePowerCoefficient",
+  "review_scope": {
+    "boundary_cases": "Total five and grid dimensions at their lower bound are included. Border and corner extrema use all actual neighbors, and equal and one-apart splits fall within the first coefficient branch.",
+    "correspondence": {
+      "conclusion": "The exact pure-power coefficient has the stated factorial denominator and depends on whether the two counts are equal, differ by one, or have a larger difference.",
+      "correspondence": "Finite coordinates implement the full grid. The cardinality of selected height functions gives the remainder, and a single rational polynomial agrees on the entire region. The coefficient index leaves the second exponent zero.",
+      "definitions": "Section Three defines normalized integer heights and strict local extrema. Definition Three dot Three gives the split counts. Theorem Four dot Six and Lemma Seven dot Three identify the residual height functions.",
+      "hypotheses": "The total is an integer at least five. The two counts are positive, add to the total and are ordered with the minimum count first. Both dimensions are at least twice the total minus one for evaluation.",
+      "reviewer": "site-review-9mAOCizCe7XI2L4y9Us9RPdWVFCxqYrhi6edzJCl3Uw",
+      "scope": "The target is the original per-split conjecture for all positive ordered splits, using the paper’s per-split polynomiality region.",
+      "source_statement": "Chakshu Gupta, Conjecture Eleven dot Two in Section Eleven, subsection Two on page twenty-six of the third arXiv version."
+    },
+    "dependencies": "The source definitions are in Section Three. The envelope bijection, single-side decomposition and per-split polynomiality justify the correspondence. The Lean target imports Mathlib.",
+    "domains": "Grid dimensions and extremum counts are natural numbers with explicit lower bounds. Heights are integers and polynomial coefficients are rational.",
+    "nonvacuity": "Positive splits occur in both coefficient branches. The large region contains an infinite product grid and height normalization makes the set being counted finite.",
+    "preparer": "site-publication-3c142b0c3ad09daad9ca33907bb5ba7b420426a0",
+    "reviewer": "site-review-9mAOCizCe7XI2L4y9Us9RPdWVFCxqYrhi6edzJCl3Uw",
+    "source_sha256": "30ca784e1949da3cfefbdc474bc8e2e3fe6f2059f3222e5dd841941e8045fe44",
+    "target_digest": "934d2adb383cc0c596045738457892ebdffeabaab7d2c55b0f6cc313b6549f05"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chakshu Gupta"
+    ],
+    "locator": "Section Eleven, subsection Two, Conjecture Eleven dot Two, page twenty-six.",
+    "path": "README.md",
+    "prior_credit": "Chakshu Gupta posed the per-split coefficient law, proved the single-side decomposition and per-split polynomiality, and reported finite transfer-matrix checks.",
+    "revision": "3c142b0c3ad09daad9ca33907bb5ba7b420426a0",
+    "sha256": "30ca784e1949da3cfefbdc474bc8e2e3fe6f2059f3222e5dd841941e8045fe44"
+  },
+  "source_digest": "30ca784e1949da3cfefbdc474bc8e2e3fe6f2059f3222e5dd841941e8045fe44",
+  "sources": {
+    "README.md": {
+      "sha256": "30ca784e1949da3cfefbdc474bc8e2e3fe6f2059f3222e5dd841941e8045fe44"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let residualCount (a b m n : ℕ) : ℕ :=\n    let Cell := Fin m × Fin n\n    let adjacent (v w : Cell) : Prop :=\n      ((v.1.val : ℤ) - w.1.val).natAbs + ((v.2.val : ℤ) - w.2.val).natAbs = 1\n    let isMinimum (h : Cell → ℤ) (v : Cell) : Prop :=\n      ∀ w, adjacent v w → h w = h v + 1\n    let isMaximum (h : Cell → ℤ) (v : Cell) : Prop :=\n      ∀ w, adjacent v w → h w = h v - 1\n    let minimaShareSide (h : Cell → ℤ) : Prop :=\n      (∀ v, isMinimum h v → v.1.val = 0) ∨\n      (∀ v, isMinimum h v → v.1.val + 1 = m) ∨\n      (∀ v, isMinimum h v → v.2.val = 0) ∨\n      (∀ v, isMinimum h v → v.2.val + 1 = n)\n    Nat.card {h : Cell → ℤ //\n      (∀ v : Cell, v.1.val = 0 → v.2.val = 0 → h v = 0) ∧\n      (∀ v w, adjacent v w → (h v - h w).natAbs = 1) ∧\n      Nat.card {v : Cell // isMinimum h v} = a ∧\n      Nat.card {v : Cell // isMaximum h v} = b ∧\n      ¬ minimaShareSide h}\n  ∀ d a b : ℕ, 5 ≤ d → 1 ≤ a → 1 ≤ b → a + b = d → a ≤ b →\n    ∃ p : MvPolynomial (Fin 2) ℚ,\n      (∀ m n : ℕ, 2 * d - 1 ≤ m → 2 * d - 1 ≤ n →\n        MvPolynomial.eval (fun i : Fin 2 => if i = 0 then (m : ℚ) else (n : ℚ)) p =\n          (residualCount a b m n : ℚ)) ∧\n      MvPolynomial.coeff (Finsupp.single (0 : Fin 2) (d - 3)) p =\n        if b - a ≤ 1 then\n          8 * (1 + (if a = b then 1 else 0)) / (Nat.factorial (d - 3) : ℚ)\n        else 0\n",
+    "state": "preparing",
+    "target_digest": "934d2adb383cc0c596045738457892ebdffeabaab7d2c55b0f6cc313b6549f05"
+  },
+  "target_id": "proposition"
+}

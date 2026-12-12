@@ -25,7 +25,13 @@ def wishpool_target_prop : Prop :=
       (∀ m n : ℕ, 2 * d - 1 ≤ m → 2 * d - 1 ≤ n →
         MvPolynomial.eval (fun i : Fin 2 => if i = 0 then (m : ℚ) else (n : ℚ)) p =
           (residualCount a b m n : ℚ)) ∧
-      MvPolynomial.coeff (Finsupp.single (0 : Fin 2) (d - 3)) p =
+      (show ℚ from by
+        let exponent := Finsupp.single (0 : Fin 2) (d - 3)
+        let polynomial : AddMonoidAlgebra ℚ (Fin 2 →₀ ℕ) := p
+        first
+        | exact polynomial.coeff exponent
+        | exact polynomial.toFinsupp exponent
+        | exact (show (Fin 2 →₀ ℕ) →₀ ℚ from polynomial) exponent) =
         if b - a ≤ 1 then
           8 * (1 + (if a = b then 1 else 0)) / (Nat.factorial (d - 3) : ℚ)
         else 0

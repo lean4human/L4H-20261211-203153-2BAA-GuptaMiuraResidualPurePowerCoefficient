@@ -24,6 +24,30 @@
           "value": "这一猜想确定每种拆分对应的余项多项式的一个纯幂系数。原文据此对各拆分求和，导出翻转图顶点总计数多项式的对应系数。"
         }
       },
+      "review": {
+        "boundary_cases": "Total five and grid dimensions at their lower bound are included. Border and corner extrema use all actual neighbors, and equal and one-apart splits fall within the first coefficient branch.",
+        "correspondence": {
+          "conclusion": "The first-axis pure-power coefficient has a factorial denominator and numerator sixteen for equal counts or eight for counts differing by one. It is zero for counts farther apart. Grid transposition and polynomial uniqueness give the same coefficient on the second axis.",
+          "correspondence": "The finite coordinates represent the whole grid. The selected height functions give the residual count. One polynomial agrees on the entire evaluation region. The coefficient access expression reads the rational coefficient indexed by the specified first-axis exponent and zero second-axis exponent.",
+          "definitions": "Section Three defines normalized integer heights and strict local extrema. Definition Three dot Three gives the split counts. Theorem Four dot Six and Lemma Seven dot Three identify the residual height functions.",
+          "hypotheses": "The total is an integer at least five. The two counts are positive, add to the total and are ordered with the minimum count first. Both dimensions are at least twice the total minus one for evaluation.",
+          "reviewer": "site-review-VMX5Ruk4xsuX9ijbbcLNwDBvNZ8kkJZfYUSZpv0YRec",
+          "scope": "The target is Gupta’s original per-split coefficient conjecture for all positive ordered splits. The polynomial evaluation region comes from the proved per-split polynomiality lemma. The aggregate coefficient is a conditional consequence stated separately in the paper.",
+          "source_statement": "Chakshu Gupta, Conjecture Eleven dot Two in Section Eleven, subsection Two on page twenty-six of the third arXiv version."
+        },
+        "dependencies": "Gupta’s normalized height definitions, envelope bijection, single-side decomposition and per-split polynomiality identify the count and polynomial. The Lean target imports Mathlib and reads the finite-support coefficient at the designated monomial.",
+        "domains": "Grid dimensions and extremum counts are natural numbers with explicit lower bounds. Heights are integers and polynomial coefficients are rational.",
+        "evidence": {
+          "audit_sha256": "b47ccca111612070be96a4d1ecec7716fad4909afb177a89836438233c3cfa18",
+          "owner_pull_request": 2,
+          "proposal_sha256": "b28f83b57edbac778286805e32c4f4d57fd7aa50e45740d2a3d45439b52b60bf"
+        },
+        "nonvacuity": "Positive splits occur in both coefficient branches. The large region contains an infinite product grid and height normalization makes the set being counted finite.",
+        "preparer": "site-publication-7512583f09154e2df58f87936b038e5ec120d866",
+        "reviewer": "site-review-VMX5Ruk4xsuX9ijbbcLNwDBvNZ8kkJZfYUSZpv0YRec",
+        "source_sha256": "081971925a459e84f571b8e27d1c4e993326644137f2ff87bf418f1b50622447",
+        "target_digest": "20ac1b05540f79b13dbb37a43b7eedba7ba02cb8036bbc749e37ee01b7719dcd"
+      },
       "source": {
         "authors": [
           "Chakshu Gupta"
@@ -34,7 +58,7 @@
         "revision": "7512583f09154e2df58f87936b038e5ec120d866",
         "sha256": "081971925a459e84f571b8e27d1c4e993326644137f2ff87bf418f1b50622447"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "20ac1b05540f79b13dbb37a43b7eedba7ba02cb8036bbc749e37ee01b7719dcd"
     }
   }

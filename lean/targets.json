@@ -31,11 +31,11 @@
         "locator": "Section Eleven, subsection Two, Conjecture Eleven dot Two, page twenty-six.",
         "path": "README.md",
         "prior_credit": "Chakshu Gupta posed the per-split coefficient law, proved the single-side decomposition and per-split polynomiality, and reported finite transfer-matrix checks.",
-        "revision": "3c142b0c3ad09daad9ca33907bb5ba7b420426a0",
-        "sha256": "30ca784e1949da3cfefbdc474bc8e2e3fe6f2059f3222e5dd841941e8045fe44"
+        "revision": "7512583f09154e2df58f87936b038e5ec120d866",
+        "sha256": "081971925a459e84f571b8e27d1c4e993326644137f2ff87bf418f1b50622447"
       },
       "state": "preparing",
-      "target_digest": "934d2adb383cc0c596045738457892ebdffeabaab7d2c55b0f6cc313b6549f05"
+      "target_digest": "20ac1b05540f79b13dbb37a43b7eedba7ba02cb8036bbc749e37ee01b7719dcd"
     }
   }
 }
